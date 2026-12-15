@@ -32,8 +32,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: fkchat-desktop-v1
-          releaseName: 'fkchat-desktop v1.0'
+          tagName: fkchat-desktop-v2.0
+          releaseName: 'fkchat-desktop v2.0 — чат, коды, эмоции, звук'
           releaseBody: 'fkchat desktop client — WebView2 wrapper for https://chat.fuckintears.ru/live.html. NSIS installer attached; portable exe below.'
           releaseDraft: false
           prerelease: false
@@ -41,5 +41,5 @@ jobs:
       - name: Upload portable exe to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: fkchat-desktop-v1
+          tag_name: fkchat-desktop-v2.0
           files: src-tauri/target/release/fkchat.exe
