@@ -12,6 +12,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     permissions:
       contents: write
     steps:
@@ -46,12 +47,13 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install tauri CLI (npm)
+        run: cd src-tauri && npm install --no-audit --no-fund
+
       - name: Build Android APK (debug-signed, arm64)
         run: |
           cd src-tauri
-          npm install
-          npx tauri android build \
-            --apk --debug --target aarch64
+          npx tauri android build --apk --debug --target aarch64 -v 2>&1 | tee /tmp/android-build.log
           APK=$(find gen/android/app/build/outputs/apk -name '*.apk' -type f | head -1)
           echo "APK path: $APK"
           cp "$APK" /tmp/fkchat-2.1.0-android-arm64.apk
