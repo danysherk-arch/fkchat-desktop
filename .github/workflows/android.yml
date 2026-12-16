@@ -24,7 +24,10 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Setup Android SDK (licenses + NDK 27)
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK 27
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager --install "ndk;27.0.12077973" > /dev/null
