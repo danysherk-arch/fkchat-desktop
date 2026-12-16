@@ -1,0 +1,68 @@
+name: android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src-tauri/**'
+      - 'ui/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 17 + Gradle cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Setup Android SDK (licenses + NDK 27)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "ndk;27.0.12077973" > /dev/null
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Android APK (debug-signed, arm64)
+        run: |
+          cd src-tauri
+          npm install
+          npx tauri android build \
+            --apk --debug --target aarch64
+          APK=$(find gen/android/app/build/outputs/apk -name '*.apk' -type f | head -1)
+          echo "APK path: $APK"
+          cp "$APK" /tmp/fkchat-2.1.0-android-arm64.apk
+
+      - name: Upload APK to release fkchat-desktop-v2.1
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fkchat-desktop-v2.1
+          name: 'fkchat-desktop v2.1 — Android APK'
+          body: |
+            fkchat desktop client — Android APK (arm64, debug-подпись).
+
+            Установка: скачайте APK, разрешите установку из неизвестных источников.
+
+            Ограничения: демонстрация экрана с телефона невозможна (Android WebView не отдаёт display capture).
+            Микрофон и камера запрашиваются при первом звонке.
+          files: /tmp/fkchat-2.1.0-android-arm64.apk

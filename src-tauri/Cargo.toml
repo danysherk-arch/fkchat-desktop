@@ -5,6 +5,10 @@ description = "связь.факинтирс — desktop client"
 edition = "2021"
 rust-version = "1.77.2"
 
+[lib]
+name = "fkchat_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
