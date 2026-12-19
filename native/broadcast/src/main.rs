@@ -115,11 +115,12 @@ async fn run(server: String, ws: String, session: String, fps: u64, bitrate: u64
 
         tokio::spawn(async move {
             while let Some(samples) = audio_rx.recv().await {
+                let n = samples.len();
                 let frame = AudioFrame {
                     data: samples.into(),
                     sample_rate: 48_000,
                     num_channels: 2,
-                    samples_per_channel: (samples.len() / 2) as u32,
+                    samples_per_channel: (n / 2) as u32,
                 };
                 let _ = audio_source.capture_frame(&frame).await;
             }
