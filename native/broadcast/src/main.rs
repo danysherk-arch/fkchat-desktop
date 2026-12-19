@@ -13,10 +13,12 @@ mod screen_capture;
 
 use anyhow::{bail, Context, Result};
 use livekit::prelude::*;
-use livekit::room::options::VideoEncoding;
+use livekit::webrtc::prelude::VideoResolution;
 use livekit::webrtc::audio_frame::AudioFrame;
 use livekit::webrtc::audio_source::native::NativeAudioSource;
 use livekit::webrtc::audio_source::AudioSourceOptions;
+use livekit::options::TrackPublishOptions;
+use livekit::options::VideoEncoding;
 use livekit::webrtc::prelude::*; // RtcAudioSource, RtcVideoSource, VideoResolution
 use livekit::webrtc::video_source::native::NativeVideoSource;
 

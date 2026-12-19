@@ -44,7 +44,7 @@ pub fn run(tx: UnboundedSender<Vec<i16>>) -> Result<()> {
             if frames == 0 {
                 break;
             }
-            let bytes = &byte_buffer[..frames * blockalign];
+        let bytes = &byte_buffer[..(frames as usize) * blockalign];
             for chunk in bytes.chunks_exact(4) {
                 let sample = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
                 pending.push(sample);

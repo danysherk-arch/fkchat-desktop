@@ -47,8 +47,8 @@ pub fn video_loop(src_tx: SyncSender<(NativeVideoSource, u32, u32)>, fps: u64) -
 
             // BGRA -> I420 (libwebrtc «ARGB» == байты B,G,R,A)
             let mut i420 = I420Buffer::new(w, h);
-            let (y, u, v) = i420.data_mut();
             let (stride_y, stride_u, stride_v) = i420.strides();
+            let (y, u, v) = i420.data_mut();
             livekit::webrtc::native::yuv_helper::argb_to_i420(
                 &data,
                 stride,
